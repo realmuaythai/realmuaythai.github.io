@@ -53,9 +53,7 @@ const realFighters = [
     "belts": null,
     "quote": "Toda grande trajetória começa com o primeiro passo no ringue.",
     "description": "Joshua representa a Real Muay Thai com 2 lutas registradas em sua trajetória. Uma história que faz parte da nossa equipe, um encontro de cada vez.",
-    "image": "/assets/competidores/07.webp",
-    "focus": "88% 100%",
-    "zoom": 1.2
+    "image": "/assets/competidores/07.webp"
   },
   {
     "name": "Antonio",
@@ -214,12 +212,14 @@ const realFighters = [
           number.textContent = value; item.append(number, ' ' + label.toUpperCase());
           return item;
         }));
-        img.hidden = !f;
+        const bust = side.querySelector('.versus-bust');
+        bust.hidden = img.hidden = !f;
         if (f) {
           img.src = f.image;
-          // Optional framing for photos whose subject is off-center or that have an empty band.
-          img.style.objectPosition = img.style.transformOrigin = f.focus ?? '';
-          img.style.scale = f.zoom ?? '';
+          // Same arcade sprite crop used by the roster button, just bigger.
+          const avatar = buttons[picks[slot]].querySelector('.arcade-avatar').style;
+          bust.style.backgroundSize = avatar.backgroundSize;
+          bust.style.backgroundPosition = avatar.backgroundPosition;
         }
       });
       buttons.forEach((button, index) => {
@@ -241,7 +241,7 @@ const realFighters = [
       active = other;
       render();
       slideIn(sides[slot].querySelector('.versus-card'), `translateX(${slot ? 60 : -60}px)`);
-      slideIn(sides[slot].querySelector('.versus-photo'), `translateX(${slot ? 40 : -40}%)`);
+      slideIn(sides[slot].querySelector('.versus-bust'), `translateX(${slot ? 40 : -40}%) scale(1.1)`);
     }
     function setMode(versusOn) {
       if (versusOn === on) return;
