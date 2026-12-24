@@ -1,0 +1,85 @@
+.fighter-stage { scroll-margin-top: 100px; overflow: hidden; }
+.fighter-portrait { overflow: hidden; isolation: isolate; }
+.fighter-portrait::before { content: ''; position: absolute; inset: -60px; z-index: -1; background: var(--fighter-photo) center / cover no-repeat; filter: blur(36px) brightness(.34); }
+.fighter-portrait { min-height: 520px; padding: 0; }
+.fighter-portrait > img { min-width: 0; position: absolute; inset: 12px 12px 46px; width: calc(100% - 24px); height: calc(100% - 58px); }
+.fighter-portrait figcaption { text-shadow: 0 1px 3px #000c; }
+.fighter-info { min-width: 0; }
+.fighter-performance { display: flex; align-items: center; flex-wrap: wrap; gap: 16px 24px; border-bottom: 1px solid #ffffff18; padding-bottom: 16px; }
+.fighter-stats { border: 0; padding: 0; gap: 26px; flex-shrink: 0; }
+.fighter-training { flex: 1 0 200px; max-width: 256px; min-width: 0; }
+.fighter-arena { width: min(100%, 256px); margin: 0 auto; }
+.fighter-training-button { appearance: none; display: block; width: 100%; padding: 0; border: 0; background: transparent; color: inherit; cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+.training-sprite { display: block; width: 100%; aspect-ratio: 256 / 282; background: url('/assets/competidores/elephant-sprite.png') 0 0 / 800% 100% no-repeat; image-rendering: pixelated; pointer-events: none; }
+.training-sprite.is-hit { animation: training-hit .3s steps(1, end); }
+@keyframes training-hit { 0% { transform: translateX(5px) scale(1.03); } 30% { transform: translateX(-3px); } 60% { transform: translateX(2px); } 100% { transform: none; } }
+.fighter-training-button:focus-visible { outline: 2px solid #dbbb80; outline-offset: 3px; border-radius: 6px; }
+.fighter-training-hint { margin: 5px 0 0; font-size: .75rem; line-height: 1.5; text-align: center; color: #bcb0a1; }
+.fighter-motion-controls { display: flex; justify-content: flex-end; margin-top: 14px; }
+.fighter-motion-toggle { font: inherit; font-size: .875rem; min-height: 44px; padding: 9px 14px; border: 1px solid #695353; border-radius: 3px; background: #171318; color: #d8ccbe; cursor: pointer; }
+.fighter-motion-toggle:hover { background: #2c1b21; border-color: #d34b57; }
+.fighter-motion-toggle:focus-visible { outline: 3px solid #f1d7a3; outline-offset: 4px; }
+.fighter-choice { transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease; }
+.fighter-choice .arcade-avatar { transition: filter .2s ease; }
+.fighter-choice:hover .arcade-avatar { filter: brightness(1.15); }
+.fighters-heading > p, .fighter-info > p:not(.fighters-eyebrow) { font-size: 1rem; }
+.fighters-eyebrow { font-size: .75rem !important; line-height: 1.6; }
+.fighter-stats span, .fighter-portrait figcaption, .fighter-roster-heading, .fighter-team { font-size: .75rem; line-height: 1.5; letter-spacing: .1em; }
+.fighter-choice > span:last-child { font-size: .875rem; white-space: normal; overflow-wrap: anywhere; }
+@media (max-width: 600px) {
+  .fighter-portrait { min-height: 460px; padding: 0; }
+  .fighter-portrait > img { height: calc(100% - 58px); }
+  .fighter-performance { gap: 12px; }
+  .fighter-training { flex-basis: 160px; }
+  .fighter-choice > span:last-child { font-size: .875rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .training-sprite.is-hit { animation: none; }
+  .fighter-choice, .fighter-choice .arcade-avatar { transition: none; }
+  .fighter-choice:hover { transform: none; }
+}
+
+/* Keep the championship call-to-action intact while replacing its arrow with the supplied elephant logo. */
+.championship-register > span:last-child {
+  background-image: url('/assets/real/elephant-logo-championship-full.jpg');
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+}
+.championship-register:hover > span:last-child { transform: none; }
+
+/* P1 x P2: two athletes side by side, picked from the same roster. */
+.fighters { --p1: #ff3b4f; --p2: #4aa3ff; }
+.fighters [hidden] { display: none !important; }
+.fighter-modes { display: flex; justify-content: center; gap: 10px; margin: 16px auto 0; }
+.fighter-mode { min-height: 44px; padding: 9px 18px; border: 2px solid #a9823f; background: #080b11; color: #eaca85; font: bold .875rem monospace; letter-spacing: .06em; cursor: pointer; }
+.fighter-mode:hover { border-color: #ff6570; }
+.fighter-mode[aria-pressed=true] { background: #340913; border-color: #ff3b4f; color: #fff0c8; }
+.fighter-mode:focus-visible, .versus-side:focus-visible { outline: 3px solid #f1d7a3; outline-offset: 3px; }
+.versus-prompt { margin: 14px 0 0; min-height: 1.5em; text-align: center; font: bold .875rem/1.5 monospace; color: #eaca85; }
+.versus-stage { position: relative; overflow: hidden; scroll-margin-top: 100px; border: 1px solid #514036; background: #0b0d10; }
+.versus-sides { position: relative; display: grid; grid-template-columns: 1fr 1fr; }
+.versus-side { --side: var(--p1); appearance: none; position: relative; isolation: isolate; overflow: hidden; min-width: 0; height: 520px; padding: 0; border: 0; border-bottom: 4px solid var(--side); background: #101014; color: inherit; font: inherit; cursor: pointer; }
+.versus-side[data-slot="1"] { --side: var(--p2); }
+.versus-side::before { content: ''; position: absolute; inset: -60px; z-index: -1; background: var(--fighter-photo, none) center / cover no-repeat; filter: blur(36px) brightness(.34); }
+.versus-side.is-active::after { content: ''; position: absolute; inset: 0; border: 3px solid var(--side); pointer-events: none; }
+.versus-side img { position: absolute; inset: 52px 12px 84px; width: calc(100% - 24px); height: calc(100% - 136px); object-fit: contain; }
+.versus-tag { position: absolute; top: 12px; left: 12px; padding: 4px 10px; background: var(--side); color: #08090c; font: bold 1rem/1.4 monospace; }
+.versus-side[data-slot="1"] .versus-tag { left: auto; right: 12px; }
+.versus-name { position: absolute; left: 12px; right: 12px; bottom: 18px; font-size: clamp(1.25rem, 3.2vw, 2.75rem); font-weight: 700; line-height: 1.1; letter-spacing: -.02em; text-align: center; overflow-wrap: anywhere; text-shadow: 0 2px 6px #000; }
+.versus-side.is-empty .versus-name { bottom: 45%; color: #b4adb0; font-size: clamp(1rem, 2vw, 1.5rem); }
+.versus-mark { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); pointer-events: none; font: italic 900 clamp(3rem, 8vw, 6.5rem)/1 Impact, 'Arial Black', sans-serif; color: #ffcf5a; -webkit-text-stroke: 2px #7a1018; text-shadow: 0 4px 0 #7a1018, 0 0 28px #000; }
+.versus-stats { display: grid; gap: 14px; margin: 0; padding: 22px 16px; }
+.versus-stats > div { display: grid; grid-template-columns: 1fr minmax(7rem, auto) 1fr; align-items: center; text-align: center; }
+.versus-stats strong { font-size: clamp(1.75rem, 4vw, 3rem); line-height: 1; color: #dbbb80; }
+.versus-stats span { font-size: .8125rem; letter-spacing: .1em; color: #b4adb0; }
+.fighter-choice[data-player]::after { content: attr(data-player); position: absolute; top: 4px; left: 4px; padding: 2px 6px; background: var(--p1); color: #08090c; font: bold .8125rem/1.3 monospace; }
+.fighter-choice[data-player=P2]::after { background: var(--p2); }
+.fighter-choice[data-player=P2] { border-color: var(--p2); box-shadow: 0 0 0 2px #bcdcff, 0 0 14px var(--p2); }
+.fighter-choice[data-player=P2] > span:last-child { border-color: var(--p2); background: #08203a; color: #e3f0ff; }
+@media (max-width: 600px) {
+  .versus-side { height: 330px; }
+  .versus-side img { inset: 46px 6px 66px; width: calc(100% - 12px); height: calc(100% - 112px); }
+  .versus-name { bottom: 14px; left: 6px; right: 6px; }
+  .fighter-mode { padding: 9px 12px; }
+}
