@@ -153,10 +153,11 @@ const realFighters = [
     }, { threshold: 0 }).observe(section);
   } else { visible = true; }
   updateMotion();
+  const blurredPhoto = f => `url('${f.image.replace('.webp', '-mini.webp')}')`;
   const slideIn = (el, from) => {
     if (paused || motion.matches) return;
     el.getAnimations().forEach(animation => animation.cancel());
-    el.animate([{ opacity: .35, transform: from }, { opacity: 1 }], { duration: 320, easing: 'ease-out' });
+    el.animate([{ opacity: .35, transform: from }, { opacity: 1, transform: 'none' }], { duration: 320, easing: 'ease-out' });
   };
   let current = 0;
   function select(index, animate = true) {
@@ -166,7 +167,7 @@ const realFighters = [
     const img = section.querySelector('#fighter-photo');
     img.src = f.image; img.alt = f.name;
     // Blurred copy of the photo fills the empty space around it.
-    img.parentElement.style.setProperty('--fighter-photo', `url('${f.image.replace('.webp', '-mini.webp')}')`);
+    img.parentElement.style.setProperty('--fighter-photo', blurredPhoto(f));
     set('fighter-name', f.name);
     set('fighter-fights', f.fights);
     set('fighter-fights-label', f.fights === 1 ? 'LUTA' : 'LUTAS');
@@ -187,15 +188,6 @@ const realFighters = [
     const modes = [...section.querySelectorAll('.fighter-mode')];
     const picks = [null, null];
     let active = 1, on = false;
-    // The select screen borrows the title, roster and mode buttons; the anchor marks where they go back.
-    const center = stage.querySelector('.versus-center');
-    const title = section.querySelector('.arcade-title');
-    const roster = section.querySelector('.fighter-roster');
-    const modeBar = section.querySelector('.fighter-modes');
-    const anchor = document.createComment('roster');
-    title.before(anchor);
-    const record = f => [[f.fights, 'luta', 'lutas'], [f.belts, 'cinturão', 'cinturões']]
-      .filter(([value]) => value !== null).map(([value, one, many]) => [value, value === 1 ? one : many]);
     function render() {
       sides.forEach((side, slot) => {
         const f = realFighters[picks[slot]];
@@ -203,24 +195,16 @@ const realFighters = [
         side.classList.toggle('is-empty', !f);
         side.classList.toggle('is-active', slot === active);
         side.setAttribute('aria-pressed', String(slot === active));
-        const stats = f ? record(f) : [];
-        side.setAttribute('aria-label', f ? `P${slot + 1}: ${f.name}, ${stats.map(stat => stat.join(' ')).join(', ')}. Trocar`
-          : `P${slot + 1}: escolher competidor`);
+        side.setAttribute('aria-label', `P${slot + 1}: ${f ? f.name + '. Trocar' : 'escolher competidor'}`);
         side.querySelector('.versus-name').textContent = f ? f.name : `Escolha o P${slot + 1}`;
-        side.querySelector('.versus-record').replaceChildren(...stats.map(([value, label]) => {
-          const item = document.createElement('span'), number = document.createElement('b');
-          number.textContent = value; item.append(number, ' ' + label.toUpperCase());
-          return item;
-        }));
-        const bust = side.querySelector('.versus-bust');
-        bust.hidden = img.hidden = !f;
-        if (f) {
-          img.src = f.image;
-          // Same arcade sprite crop used by the roster button, just bigger.
-          const avatar = buttons[picks[slot]].querySelector('.arcade-avatar').style;
-          bust.style.backgroundSize = avatar.backgroundSize;
-          bust.style.backgroundPosition = avatar.backgroundPosition;
-        }
+        img.hidden = !f;
+        if (f) { img.src = f.image; side.style.setProperty('--fighter-photo', blurredPhoto(f)); }
+        else side.style.removeProperty('--fighter-photo');
+      });
+      stage.querySelectorAll('[data-stat]').forEach(row => {
+        const values = picks.map(pick => realFighters[pick]?.[row.dataset.stat] ?? null);
+        row.hidden = values.every(value => value === null);
+        row.querySelectorAll('strong').forEach((el, slot) => { el.textContent = values[slot] ?? '–'; });
       });
       buttons.forEach((button, index) => {
         const slot = picks.indexOf(index);
@@ -229,7 +213,7 @@ const realFighters = [
       });
       const names = picks.map(pick => realFighters[pick]?.name);
       prompt.textContent = picks.includes(null) ? `Escolha o P${active + 1}`
-        : `${names[0]} x ${names[1]} · troque o P${active + 1}`;
+        : `${names[0]} x ${names[1]}. Toque em outro atleta para trocar o P${active + 1}.`;
     }
     function pick(index) {
       const slot = active, other = 1 - slot;
@@ -240,17 +224,14 @@ const realFighters = [
       } else picks[slot] = index;
       active = other;
       render();
-      slideIn(sides[slot].querySelector('.versus-card'), `translateX(${slot ? 60 : -60}px)`);
-      slideIn(sides[slot].querySelector('.versus-bust'), `translateX(${slot ? 40 : -40}%) scale(1.1)`);
+      slideIn(sides[slot].querySelector('img'), `translateX(${slot ? 60 : -60}px)`);
+      if (slot === 1) scrollToStage(stage);
     }
     function setMode(versusOn) {
       if (versusOn === on) return;
       on = versusOn;
       section.querySelector('.fighter-stage').hidden = on;
-      section.querySelector('.fighter-roster-heading').hidden = on;
       stage.hidden = prompt.hidden = !on;
-      if (on) center.append(title, center.firstElementChild, roster, prompt, modeBar);
-      else anchor.after(title, modeBar, prompt, roster);
       modes.forEach(mode => mode.setAttribute('aria-pressed', String((mode.dataset.mode === 'versus') === on)));
       if (on) {
         picks[0] = current; picks[1] = null; active = 1;
@@ -259,8 +240,6 @@ const realFighters = [
         buttons.forEach(button => delete button.dataset.player);
         select(picks[0] ?? current, false);
       }
-      modes[on ? 1 : 0].focus({ preventScroll: true });
-      (on ? stage : section.querySelector('.fighter-stage')).scrollIntoView({ behavior: 'instant', block: 'start' });
     }
     modes.forEach(mode => mode.addEventListener('click', () => setMode(mode.dataset.mode === 'versus')));
     sides.forEach((side, slot) => side.addEventListener('click', () => { active = slot; render(); }));
