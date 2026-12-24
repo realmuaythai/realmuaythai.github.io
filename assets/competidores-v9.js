@@ -41,10 +41,10 @@ const realFighters = [
   },
   {
     "name": "João Filho",
-    "fights": 7,
+    "fights": 8,
     "belts": 1,
     "quote": "Um cinturão na trajetória. Novos capítulos pela frente.",
-    "description": "João Filho representa a Real Muay Thai com 7 lutas registradas em sua trajetória. Com 1 cinturão conquistado, seu nome faz parte das conquistas da equipe.",
+    "description": "João Filho representa a Real Muay Thai com 8 lutas registradas em sua trajetória. Com 1 cinturão conquistado, seu nome faz parte das conquistas da equipe.",
     "image": "/assets/competidores/06.webp"
   },
   {
