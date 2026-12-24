@@ -95,26 +95,9 @@ const realFighters = [
   const buttons = [...section.querySelectorAll('[data-fighter]')];
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
   const toggle = section.querySelector('.fighter-motion-toggle');
-  // --- Training mini-game: the selected athlete, or the elephant mascot, works the bag. ---
+  // --- Training mini-game: the arcade fighter works the bag. ---
   const trainingButton = section.querySelector('.fighter-training-button');
-  const trainingHint = section.querySelector('#fighter-training-hint');
-  const trainers = [...section.querySelectorAll('[data-trainer]')];
-  const game = RealTraining.create(section.querySelector('.training-canvas'), '/assets/competidores/elephant-sprite.png');
-  let trainer = 'fighter';
-  try { if (localStorage.getItem('real-trainer') === 'mascot') trainer = 'mascot'; } catch {}
-  function describeTraining(name) {
-    const mascot = trainer === 'mascot';
-    trainingButton.setAttribute('aria-label', (mascot ? 'Elefante mascote' : name) + ': clique para golpear o saco');
-    trainingHint.textContent = `Clique no ${mascot ? 'elefante' : 'saco'} para golpear`;
-    trainers.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.trainer === trainer)));
-  }
-  trainers.forEach(b => b.addEventListener('click', () => {
-    trainer = b.dataset.trainer;
-    try { localStorage.setItem('real-trainer', trainer); } catch {}
-    game.setMascot(trainer === 'mascot');
-    describeTraining(section.querySelector('#fighter-name').textContent);
-  }));
-  game.setMascot(trainer === 'mascot');
+  const game = RealTraining.create(section.querySelector('.training-canvas'), '/assets/competidores/lutador-sprite.png');
   trainingButton.addEventListener('click', game.strike);
   if ('ResizeObserver' in window) new ResizeObserver(game.resize).observe(trainingButton);
   let paused = motion.matches;
@@ -142,8 +125,6 @@ const realFighters = [
     // Blurred copy of the photo fills the empty space around it.
     img.parentElement.style.setProperty('--fighter-photo', `url('${f.image.replace('.webp', '-mini.webp')}')`);
     set('fighter-name', f.name);
-    game.setFighter(index, f.name);
-    describeTraining(f.name);
     set('fighter-fights', f.fights);
     set('fighter-fights-label', f.fights === 1 ? 'LUTA' : 'LUTAS');
     section.querySelector('#fighter-belts-stat').hidden = f.belts === null;

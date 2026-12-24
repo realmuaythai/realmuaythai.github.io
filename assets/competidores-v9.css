@@ -11,11 +11,6 @@
 .fighter-arena { width: 100%; margin: 0 auto; }
 .fighter-training-button { appearance: none; display: block; width: 100%; padding: 0; border: 0; background: transparent; color: inherit; cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
 .training-canvas { display: block; width: 100%; height: auto; image-rendering: pixelated; pointer-events: none; border: 2px solid #a9823f; }
-.training-choice { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 8px; }
-.training-choice button { min-height: 44px; padding: 8px 4px; border: 2px solid #705428; background: #080b11; color: #eaca85; font: bold .8125rem monospace; cursor: pointer; }
-.training-choice button:hover { border-color: #ff6570; }
-.training-choice button[aria-pressed=true] { border-color: #ff3b4f; background: #340913; color: #fff0c8; }
-.training-choice button:focus-visible { outline: 3px solid #f1d7a3; outline-offset: 2px; }
 .fighter-training-button:focus-visible { outline: 2px solid #dbbb80; outline-offset: 3px; border-radius: 6px; }
 .fighter-training-hint { margin: 5px 0 0; font-size: .75rem; line-height: 1.5; text-align: center; color: #bcb0a1; }
 .fighter-motion-controls { display: flex; justify-content: flex-end; margin-top: 14px; }
