@@ -116,6 +116,7 @@ const realFighters = [
   }));
   game.setMascot(trainer === 'mascot');
   trainingButton.addEventListener('click', game.strike);
+  if ('ResizeObserver' in window) new ResizeObserver(game.resize).observe(trainingButton);
   let paused = motion.matches;
   let visible = false;
   function updateMotion() {
@@ -141,7 +142,7 @@ const realFighters = [
     // Blurred copy of the photo fills the empty space around it.
     img.parentElement.style.setProperty('--fighter-photo', `url('${f.image.replace('.webp', '-mini.webp')}')`);
     set('fighter-name', f.name);
-    game.setFighter(index);
+    game.setFighter(index, f.name);
     describeTraining(f.name);
     set('fighter-fights', f.fights);
     set('fighter-fights-label', f.fights === 1 ? 'LUTA' : 'LUTAS');

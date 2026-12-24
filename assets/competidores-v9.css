@@ -7,10 +7,10 @@
 .fighter-info { min-width: 0; }
 .fighter-performance { display: flex; align-items: center; flex-wrap: wrap; gap: 16px 24px; border-bottom: 1px solid #ffffff18; padding-bottom: 16px; }
 .fighter-stats { border: 0; padding: 0; gap: 26px; flex-shrink: 0; }
-.fighter-training { flex: 1 0 256px; max-width: 256px; min-width: 0; }
-.fighter-arena { width: min(100%, 256px); margin: 0 auto; }
+.fighter-training { flex: 1 1 340px; max-width: 388px; min-width: 0; }
+.fighter-arena { width: 100%; margin: 0 auto; }
 .fighter-training-button { appearance: none; display: block; width: 100%; padding: 0; border: 0; background: transparent; color: inherit; cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
-.training-canvas { display: block; width: 100%; height: auto; aspect-ratio: 256 / 282; image-rendering: pixelated; pointer-events: none; }
+.training-canvas { display: block; width: 100%; height: auto; image-rendering: pixelated; pointer-events: none; border: 2px solid #a9823f; }
 .training-choice { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 8px; }
 .training-choice button { min-height: 44px; padding: 8px 4px; border: 2px solid #705428; background: #080b11; color: #eaca85; font: bold .8125rem monospace; cursor: pointer; }
 .training-choice button:hover { border-color: #ff6570; }
@@ -34,7 +34,6 @@
   .fighter-portrait > img { height: calc(100% - 58px); }
   .fighter-performance { gap: 12px; }
   .fighter-training { flex: 1 0 100%; max-width: none; }
-  .training-choice { max-width: 256px; margin-inline: auto; }
   .fighter-choice > span:last-child { font-size: .875rem; }
 }
 @media (prefers-reduced-motion: reduce) {
