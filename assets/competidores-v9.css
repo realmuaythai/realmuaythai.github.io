@@ -68,20 +68,20 @@
 .versus-prompt { margin: 8px 8px 0; min-height: 1.5em; text-align: center; font: bold .875rem/1.5 monospace; color: #ffe2a0; text-shadow: 0 1px 3px #000; }
 .versus-center .fighter-modes { margin-top: 10px; }
 
-.versus-side { --side: var(--p1); --bust-x: -3%; grid-area: 1 / 1; appearance: none; position: relative; overflow: hidden; min-width: 0; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
-.versus-side[data-slot="1"] { --side: var(--p2); --bust-x: 3%; grid-area: 1 / 3; text-align: right; }
-.versus-bust { position: absolute; top: 0; left: 0; width: 100%; aspect-ratio: 220 / 274; transform-origin: top; transform: translate(var(--bust-x), -2%) scale(1.1); background-image: url('/assets/competidores/arcade-v3.png'); background-repeat: no-repeat; image-rendering: pixelated; -webkit-mask-image: linear-gradient(#000 62%, transparent 96%); mask-image: linear-gradient(#000 62%, transparent 96%); }
-.versus-tag { position: absolute; z-index: 1; top: 14px; left: 14px; padding: 4px 12px; background: var(--side); color: #08090c; font: bold 1.25rem/1.4 monospace; box-shadow: 3px 3px 0 #000a; }
+.versus-side { --side: var(--p1); grid-area: 1 / 1; appearance: none; position: relative; isolation: isolate; overflow: hidden; min-width: 0; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.versus-side[data-slot="1"] { --side: var(--p2); grid-area: 1 / 3; text-align: right; }
+.versus-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; }
+.versus-side:not(.is-empty)::before { content: ''; position: absolute; z-index: 1; inset: 0; background: linear-gradient(transparent 55%, #08090cd9 88%, #08090c); pointer-events: none; }
+.versus-tag { position: absolute; z-index: 2; top: 14px; left: 14px; padding: 4px 12px; background: var(--side); color: #08090c; font: bold 1.25rem/1.4 monospace; box-shadow: 3px 3px 0 #000a; }
 .versus-side[data-slot="1"] .versus-tag { left: auto; right: 14px; }
-.versus-card { position: absolute; left: 18px; right: 18px; bottom: 18px; display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
+.versus-card { position: absolute; z-index: 2; left: 18px; right: 18px; bottom: 18px; display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
 .versus-side[data-slot="1"] .versus-card { align-items: flex-end; }
-.versus-card img { display: block; width: auto; height: 270px; max-width: 78%; object-fit: cover; border: 3px solid var(--side); box-shadow: 5px 5px 0 #000a; }
 .versus-name { font: bold clamp(1.5rem, 2.6vw, 2.375rem)/1.05 monospace; letter-spacing: -.02em; text-transform: uppercase; overflow-wrap: anywhere; color: #ffd76a; text-shadow: 2px 2px 0 #7a1018, 3px 4px 0 #000; }
 .versus-record { font: bold 1rem/1.4 monospace; color: #fff0c8; text-shadow: 1px 2px 0 #000; }
 .versus-record b { color: var(--side); font-size: 1.375rem; }
 .versus-record span + span { margin-left: 14px; }
 .versus-side.is-empty .versus-card { inset: 0; align-items: center; justify-content: center; text-align: center; }
-.versus-side.is-active::after { content: ''; position: absolute; inset: 0; border: 4px solid var(--side); pointer-events: none; }
+.versus-side.is-active::after { content: ''; position: absolute; inset: 0; z-index: 2; border: 4px solid var(--side); pointer-events: none; }
 .versus-side:focus-visible { outline: 3px solid #f1d7a3; outline-offset: -8px; }
 .versus-side.is-active.is-empty .versus-name { animation: versus-blink 1s steps(2, jump-none) infinite; }
 .motion-paused .versus-side .versus-name { animation: none !important; }
@@ -101,9 +101,10 @@
   .versus-mark { position: absolute; top: 0; left: 50%; margin: 0; transform: translate(-50%, -62%); font-size: 3.5rem; }
   .versus-center > .arcade-title { margin: 26px auto 0; width: calc(100% - 16px); max-width: 560px; }
   .versus-center > .fighter-roster { max-width: 576px; }
+  .versus-tag { top: 10px; left: 10px; padding: 2px 8px; font-size: .9375rem; }
+  .versus-side[data-slot="1"] .versus-tag { right: 10px; }
   .versus-card { left: 10px; right: 10px; bottom: 34px; gap: 4px; }
-  .versus-card img { height: clamp(96px, 20vw, 190px); border-width: 2px; }
-  .versus-name { font-size: clamp(1.125rem, 4.6vw, 2rem); }
+    .versus-name { font-size: clamp(1.125rem, 4.6vw, 2rem); }
   .versus-record { font-size: .8125rem; }
   .versus-record b { font-size: 1rem; }
   .versus-record span + span { margin-left: 8px; }
